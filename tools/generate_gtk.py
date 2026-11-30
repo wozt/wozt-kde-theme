@@ -702,8 +702,10 @@ button.panelButton:hover,
 .panelButton:hover {{
   background: {hover} !important;
 }}
-"""
+""" + '\n/* WOZT chrome surface fixes v1 */\n:root, panel, menupopup {\n  --panel-background: var(--toolbar-bgcolor) !important;\n  --panel-background-color: var(--toolbar-bgcolor) !important;\n  --panel-color: var(--toolbar-color) !important;\n  --panel-border-color: var(--toolbar-field-border-color) !important;\n  --panel-separator-color: var(--toolbar-field-border-color) !important;\n  --arrowpanel-background: var(--toolbar-bgcolor) !important;\n  --arrowpanel-color: var(--toolbar-color) !important;\n  --arrowpanel-border-color: var(--toolbar-field-border-color) !important;\n  --arrowpanel-dimmed: var(--button-hover-bgcolor) !important;\n  --arrowpanel-dimmed-further: var(--button-hover-bgcolor) !important;\n  --button-background-color: var(--button-bgcolor) !important;\n  --button-background-color-hover: var(--button-hover-bgcolor) !important;\n  --button-text-color: var(--toolbar-color) !important;\n  --button-border-color: var(--toolbar-field-border-color) !important;\n  --toolbarbutton-hover-background: var(--button-hover-bgcolor) !important;\n}\npanel::part(content), menupopup::part(content),\n.panel-arrowcontent, .panel-subview-body, panelview, .panel-viewstack,\n#appMenu-multiView, #appMenu-mainView, #downloadsPanel-mainView,\n#unified-extensions-view {\n  background-color: var(--toolbar-bgcolor) !important;\n  color: var(--toolbar-color) !important;\n  border-color: var(--toolbar-field-border-color) !important;\n}\n#urlbar-background, #searchbar {\n  background-color: var(--toolbar-field-bgcolor) !important;\n  border-color: var(--toolbar-field-border-color) !important;\n}\n#urlbar[focused] > #urlbar-background {\n  border-color: var(--toolbar-field-focus-border-color) !important;\n  outline-color: var(--toolbar-field-focus-border-color) !important;\n}\n#urlbar, #urlbar-wrapper, #urlbar-input-container,\n#urlbar .urlbar-input-box, #urlbar .urlbar-input {\n  background: transparent !important;\n}\n.urlbarView, .urlbarView-body-outer, .urlbarView-body-inner {\n  background-color: var(--toolbar-bgcolor) !important;\n  border-color: var(--toolbar-field-border-color) !important;\n  color: var(--toolbar-color) !important;\n}\n.urlbarView-row[selected], .urlbarView-row[selected] .urlbarView-row-inner {\n  background-color: var(--urlbar-view-select-bgcolor) !important;\n  color: var(--urlbar-view-select-color) !important;\n}\n.urlbarView-row[selected] :is(.urlbarView-title, .urlbarView-url, .urlbarView-title-separator, .urlbarView-action) {\n  color: var(--urlbar-view-select-color) !important;\n}\n.urlbarView-row:not([selected]):hover .urlbarView-row-inner,\n.subviewbutton:not([disabled]):hover {\n  background-color: var(--button-hover-bgcolor) !important;\n  color: var(--toolbar-color) !important;\n}\n.subviewbutton { color: var(--toolbar-color) !important; }\n.toolbarbutton-1, .toolbarbutton-1 > .toolbarbutton-icon {\n  fill: var(--toolbar-color) !important;\n}\n'
 
+
+from wozt_integration import chrome, content, gtk, GTK_WIDGETS
 
 def main():
     themes_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_THEMES
@@ -716,7 +718,7 @@ def main():
         scheme = f"Wozt{name.replace(' ', '')}"
         d = derive(t["colors"])
 
-        (OUT_GTK / f"{scheme}.colors.css").write_text(colors_css(d))
+        (OUT_GTK / f"{scheme}.colors.css").write_text(gtk(colors_css(d)))
 
         gen_assets(d, OUT_GTK / "assets" / scheme)
 
@@ -724,7 +726,10 @@ def main():
                  "colors": devin_colors(d)}
         (OUT_DEVIN / f"{pid}.json").write_text(json.dumps(devin, indent=2) + "\n")
 
-        (OUT_FIREFOX / f"{pid}.userChrome.css").write_text(firefox_css(d))
+        chrome_css = chrome(firefox_css(d))
+        (OUT_FIREFOX / f"{pid}.userChrome.css").write_text(chrome_css)
+        (OUT_FIREFOX / f"{pid}.userContent.css").write_text(content(chrome_css))
+        (OUT_GTK / "wozt-widgets.css").write_text(GTK_WIDGETS)
         print(f"gtk+devin+firefox: {pid} -> {scheme}")
 
 

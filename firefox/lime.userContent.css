@@ -1,0 +1,29 @@
+/* WOZT internal Firefox pages only */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:downloads"), url-prefix("about:profiles"), url-prefix("about:support"), url-prefix("about:config"), url-prefix("about:logins"), url-prefix("about:privatebrowsing"), url("about:newtab"), url("about:home") {
+:root {
+ --in-content-page-background: #202616 !important;
+ --in-content-page-color: #f2f8d8 !important;
+ --in-content-box-background: #303b1c !important;
+ --in-content-box-border-color: #67783c !important;
+ --in-content-button-background: #3d5120 !important;
+ --in-content-button-background-hover: #506b25 !important;
+ --in-content-primary-button-background: #c6ee46 !important;
+ --in-content-primary-button-text-color: #1c1c22 !important;
+ --in-content-link-color: #c6ee46 !important;
+ --background-color-box: #303b1c !important;
+ --background-color-canvas: #202616 !important;
+ --text-color: #f2f8d8 !important;
+ --border-color: #67783c !important;
+ --button-background-color: #3d5120 !important;
+ --button-background-color-hover: #506b25 !important;
+ --input-background-color: #1b2211 !important;
+ --input-color: #f2f8d8 !important;
+ --input-border-color: #67783c !important;
+ --newtab-background-color: #202616 !important;
+ --newtab-background-color-secondary: #303b1c !important;
+ --newtab-text-primary-color: #f2f8d8 !important;
+}
+body { background-color: #202616 !important; color: #f2f8d8 !important; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select { background-color: #1b2211 !important; color: #f2f8d8 !important; border-color: #67783c !important; }
+a { color: #c6ee46 !important; }
+}

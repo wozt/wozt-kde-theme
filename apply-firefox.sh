@@ -22,6 +22,20 @@ if [ -f "$prof/chrome/userChrome.css" ] && [ ! -f "$prof/chrome/userChrome.css.b
 fi
 cp "$SRC/firefox/$id.userChrome.css" "$prof/chrome/userChrome.css"
 
+# WOZT internal pages
+if [ -f "$prof/chrome/userContent.css" ] && [ ! -f "$prof/chrome/userContent.css.bak-wozt" ]; then
+    cp "$prof/chrome/userContent.css" "$prof/chrome/userContent.css.bak-wozt"
+fi
+cp "$SRC/firefox/$id.userContent.css" "$prof/chrome/wozt-userContent.css"
+# CSS imports must precede ordinary rules; preserve existing custom CSS.
+python3 - "$prof/chrome/userContent.css" <<'PYCONTENT'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1]); s=p.read_text() if p.exists() else ''
+line='@import url("wozt-userContent.css");'
+if line not in s: p.write_text(line+'\n'+s)
+PYCONTENT
+
 # Required pref so Firefox loads userChrome.css (user.js survives updates)
 userjs="$prof/user.js"
 touch "$userjs"

@@ -317,7 +317,7 @@ def emit(theme):
                       f"WOZT {name} global theme", lnf=True))
     (lnf_dir / "contents" / "colors").write_text(cs_text)
     (lnf_dir / "contents" / "defaults").write_text(f"""[kdeglobals][KDE]
-widgetStyle=kvantum
+widgetStyle=Breeze
 
 [kdeglobals][General]
 ColorScheme={scheme_id}

@@ -39,7 +39,7 @@ if ! find /usr/lib /usr/lib64 -name "libkvantum*" -o -name "kvantum.so" 2>/dev/n
     echo "         Qt apps will fall back to the default style." >&2
 fi
 
-# Apply everything through the global theme package (also sets widgetStyle=kvantum)
+# Apply everything through the global theme package (also sets widgetStyle=Breeze)
 plasma-apply-lookandfeel -a "com.wozt.$id" 2>/dev/null \
     || lookandfeeltool --apply "com.wozt.$id"
 
@@ -47,4 +47,17 @@ plasma-apply-lookandfeel -a "com.wozt.$id" 2>/dev/null \
 plasma-apply-colorscheme "$scheme" 2>/dev/null || true
 plasma-apply-desktoptheme "wozt-$id" 2>/dev/null || true
 
+# WOZT: explicitly select palette-driven Breeze
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+    kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
+elif command -v kwriteconfig5 >/dev/null 2>&1; then
+    kwriteconfig5 --file kdeglobals --group KDE --key widgetStyle Breeze
+fi
+
+# WOZT native integration v2
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+    kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
+    kwriteconfig6 --file kdeglobals --group General --key ColorScheme "$scheme"
+fi
+"$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/apply-gtk.sh" "$id"
 echo "Applied WOZT $id ($scheme)"

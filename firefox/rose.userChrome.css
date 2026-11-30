@@ -241,3 +241,143 @@ button.panelButton:hover,
 .panelButton:hover {
   background: #65405b !important;
 }
+
+/* WOZT chrome surface fixes v1 */
+:root, panel, menupopup {
+  --panel-background: var(--toolbar-bgcolor) !important;
+  --panel-background-color: var(--toolbar-bgcolor) !important;
+  --panel-color: var(--toolbar-color) !important;
+  --panel-border-color: var(--toolbar-field-border-color) !important;
+  --panel-separator-color: var(--toolbar-field-border-color) !important;
+  --arrowpanel-background: var(--toolbar-bgcolor) !important;
+  --arrowpanel-color: var(--toolbar-color) !important;
+  --arrowpanel-border-color: var(--toolbar-field-border-color) !important;
+  --arrowpanel-dimmed: var(--button-hover-bgcolor) !important;
+  --arrowpanel-dimmed-further: var(--button-hover-bgcolor) !important;
+  --button-background-color: var(--button-bgcolor) !important;
+  --button-background-color-hover: var(--button-hover-bgcolor) !important;
+  --button-text-color: var(--toolbar-color) !important;
+  --button-border-color: var(--toolbar-field-border-color) !important;
+  --toolbarbutton-hover-background: var(--button-hover-bgcolor) !important;
+}
+panel::part(content), menupopup::part(content),
+.panel-arrowcontent, .panel-subview-body, panelview, .panel-viewstack,
+#appMenu-multiView, #appMenu-mainView, #downloadsPanel-mainView,
+#unified-extensions-view {
+  background-color: var(--toolbar-bgcolor) !important;
+  color: var(--toolbar-color) !important;
+  border-color: var(--toolbar-field-border-color) !important;
+}
+#urlbar-background, #searchbar {
+  background-color: var(--toolbar-field-bgcolor) !important;
+  border-color: var(--toolbar-field-border-color) !important;
+}
+#urlbar[focused] > #urlbar-background {
+  border-color: var(--toolbar-field-focus-border-color) !important;
+  outline-color: var(--toolbar-field-focus-border-color) !important;
+}
+#urlbar, #urlbar-wrapper, #urlbar-input-container,
+#urlbar .urlbar-input-box, #urlbar .urlbar-input {
+  background: transparent !important;
+}
+.urlbarView, .urlbarView-body-outer, .urlbarView-body-inner {
+  background-color: var(--toolbar-bgcolor) !important;
+  border-color: var(--toolbar-field-border-color) !important;
+  color: var(--toolbar-color) !important;
+}
+.urlbarView-row[selected], .urlbarView-row[selected] .urlbarView-row-inner {
+  background-color: var(--urlbar-view-select-bgcolor) !important;
+  color: var(--urlbar-view-select-color) !important;
+}
+.urlbarView-row[selected] :is(.urlbarView-title, .urlbarView-url, .urlbarView-title-separator, .urlbarView-action) {
+  color: var(--urlbar-view-select-color) !important;
+}
+.urlbarView-row:not([selected]):hover .urlbarView-row-inner,
+.subviewbutton:not([disabled]):hover {
+  background-color: var(--button-hover-bgcolor) !important;
+  color: var(--toolbar-color) !important;
+}
+.subviewbutton { color: var(--toolbar-color) !important; }
+.toolbarbutton-1, .toolbarbutton-1 > .toolbarbutton-icon {
+  fill: var(--toolbar-color) !important;
+}
+
+/* WOZT full chrome v2 */
+:root, #main-window, #navigator-toolbox, panel, menupopup {
+  --lwt-accent-color: var(--toolbar-bgcolor) !important;
+  --lwt-text-color: var(--toolbar-color) !important;
+  --lwt-toolbar-field-background-color: var(--toolbar-field-bgcolor) !important;
+  --lwt-toolbar-field-focus: var(--toolbar-field-bgcolor) !important;
+  --toolbar-field-background-color: var(--toolbar-field-bgcolor) !important;
+  --toolbar-field-focus-background-color: var(--toolbar-field-bgcolor) !important;
+  --urlbar-background-color: var(--toolbar-field-bgcolor) !important;
+  --urlbar-box-bgcolor: var(--toolbar-field-bgcolor) !important;
+  --urlbar-box-focus-bgcolor: var(--button-bgcolor) !important;
+  --urlbar-box-hover-bgcolor: var(--button-hover-bgcolor) !important;
+  --autocomplete-popup-background: var(--toolbar-bgcolor) !important;
+  --panel-background: var(--toolbar-bgcolor) !important;
+  --panel-item-hover-bgcolor: var(--button-hover-bgcolor) !important;
+  --panel-item-active-bgcolor: var(--button-hover-bgcolor) !important;
+  --button-background-color: var(--button-bgcolor) !important;
+  --button-background-color-hover: var(--button-hover-bgcolor) !important;
+  --button-background-color-active: var(--button-hover-bgcolor) !important;
+  --input-bgcolor: var(--toolbar-field-bgcolor) !important;
+  --input-color: var(--toolbar-color) !important;
+  --input-border-color: var(--toolbar-field-border-color) !important;
+  --menu-color: var(--toolbar-color) !important;
+  --menu-background-color: var(--toolbar-bgcolor) !important;
+  --menuitem-hover-background-color: var(--button-hover-bgcolor) !important;
+}
+#urlbar, #urlbar[open], #urlbar[focused], #urlbar[breakout][breakout-extend],
+#urlbar-background, #urlbar > .urlbar-background, #urlbar-container,
+#urlbar-input-container, .urlbar-input-container, #urlbar-input, .urlbar-input,
+#urlbar-wrapper, #searchbar, .searchbar-textbox {
+  background-color: var(--toolbar-field-bgcolor) !important;
+  background-image: none !important;
+  color: var(--toolbar-field-color) !important;
+  border-color: var(--toolbar-field-border-color) !important;
+}
+#urlbar[focused] > #urlbar-background, #urlbar[focused] > .urlbar-background,
+#urlbar[focused], #searchbar:focus-within {
+  outline-color: var(--toolbar-field-focus-border-color) !important;
+  border-color: var(--toolbar-field-focus-border-color) !important;
+  box-shadow: none !important;
+}
+#identity-box, #identity-icon-box, #tracking-protection-icon-container,
+#page-action-buttons, .urlbar-page-action, #urlbar-go-button, #urlbar-search-mode-indicator {
+  background-color: transparent !important; color: var(--toolbar-color) !important;
+}
+#identity-icon-box:hover, #tracking-protection-icon-container:hover, .urlbar-page-action:hover,
+.urlbarView-button:hover, .subviewbutton:hover:not([disabled]),
+menu:hover:not([disabled]), menuitem:hover:not([disabled]) {
+  background-color: var(--button-hover-bgcolor) !important; color: var(--toolbar-color) !important;
+}
+.urlbarView, .urlbarView-body-outer, .urlbarView-body-inner, .search-one-offs,
+#urlbar-results, panel::part(content), menupopup::part(content),
+.panel-arrowcontent, panelview, .panel-subview-body, .panel-header,
+#appMenu-multiView, #downloadsPanel, #unified-extensions-panel,
+#customization-container, #customization-palette-container, #sidebar-box,
+#sidebar-main, #sidebar-header, #placesToolbar, #placesView, #placesList,
+#contentView, #downloadsListBox, #editBookmarkPanel, #notification-popup,
+#identity-popup, #protections-popup, dialog, wizard, window:not(#main-window) {
+  background-color: var(--toolbar-bgcolor) !important;
+  color: var(--toolbar-color) !important;
+  border-color: var(--toolbar-field-border-color) !important;
+}
+.urlbarView-row[selected] .urlbarView-row-inner, .urlbarView-row[selected] {
+  background-color: var(--urlbar-view-select-bgcolor) !important;
+  color: var(--urlbar-view-select-color) !important;
+}
+.urlbarView-row[selected] :is(.urlbarView-title,.urlbarView-url,.urlbarView-action,.urlbarView-title-separator) {
+  color: var(--urlbar-view-select-color) !important;
+}
+#nav-bar, #PersonalToolbar, #TabsToolbar, #toolbar-menubar, #browser-bottombox {
+  background-color: var(--toolbar-bgcolor) !important; border-color: var(--toolbar-field-border-color) !important;
+}
+.tabbrowser-tab[selected] .tab-background { background-color: var(--tab-selected-bgcolor) !important; }
+.tabbrowser-tab[selected] .tab-label { color: var(--tab-selected-text-color) !important; }
+.tabbrowser-tab:not([selected]):hover .tab-background { background-color: var(--button-hover-bgcolor) !important; }
+textbox, search-textbox, input:not([type=checkbox]):not([type=radio]), textarea {
+  background-color: var(--toolbar-field-bgcolor) !important; color: var(--toolbar-color) !important;
+  border-color: var(--toolbar-field-border-color) !important;
+}

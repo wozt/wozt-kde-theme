@@ -1,0 +1,9 @@
+/* WOZT opt-in widget fallback */
+window, dialog, popover contents, menu, .menu, .background { background-color: @theme_bg_color_breeze; color: @theme_fg_color_breeze; }
+headerbar, .titlebar, toolbar { background-color: @theme_header_background_breeze; color: @theme_header_foreground_breeze; background-image: none; }
+entry, spinbutton, textview text, searchentry { background-color: @theme_base_color_breeze; color: @theme_text_color_breeze; border-color: @borders_breeze; background-image: none; }
+button:not(.suggested-action):not(.destructive-action):not(.flat):not(.image-button) { background-color: @theme_button_background_normal_breeze; color: @theme_button_foreground_normal_breeze; border-color: @borders_breeze; background-image: none; }
+button:not(.suggested-action):not(.destructive-action):not(.flat):hover { border-color: @theme_button_decoration_hover_breeze; }
+entry:focus, spinbutton:focus-within { border-color: @theme_view_active_decoration_color_breeze; }
+selection, row:selected { background-color: @theme_selected_bg_color_breeze; color: @theme_selected_fg_color_breeze; }
+button:disabled, entry:disabled { color: @insensitive_fg_color_breeze; }

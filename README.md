@@ -118,6 +118,9 @@ GTK3 recolorés, et le JSON `workbench.colorCustomizations` de Devin.
   `default.svg` intégré, recoloré via le `.kvconfig`. Le rendu est volontairement
   sobre (style "flat").
 - La décoration de fenêtre reste Breeze (pas d'Aurorae custom).
-- `widgetStyle=kvantum` est forcé par les global themes ; sans le paquet
-  `qt6-style-kvantum`, retirer cette ligne de
-  `~/.local/share/plasma/look-and-feel/com.wozt.<id>/contents/defaults`.
+- `widgetStyle=Breeze` est utilisé par défaut pour appliquer la palette KDE
+  aux widgets natifs. Kvantum reste disponible en option manuelle.
+
+## Cross-toolkit coverage v2
+
+Firefox internal pages are imported via userContent.css; ordinary sites are untouched. GTK 3/4 load palette aliases via gtk.css. Set `WOZT_GTK_WIDGETS=1` when applying GTK to enable optional direct widget overrides. Breeze is the default Qt style; Kvantum remains optional. Qt Quick/Kirigami depend on KDE platform integration. Restart applications. Flatpak, custom Qt styles, Electron and GTK4/libadwaita may require application-specific integration.

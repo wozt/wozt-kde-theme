@@ -24,6 +24,19 @@ for ver in gtk-3.0 gtk-4.0; do
         [ -f "$dir/colors.css" ] && cp "$dir/colors.css" "$dir/colors.css.bak-wozt" || true
     fi
     cp "$SRC/gtk/$scheme.colors.css" "$dir/colors.css"
+    # WOZT GTK loader: preserve user's existing CSS, import palette first.
+    cp "$SRC/gtk/wozt-widgets.css" "$dir/wozt-widgets.css"
+    python3 - "$dir/gtk.css" <<'PYGTK'
+from pathlib import Path
+import os,sys,re
+p=Path(sys.argv[1]); s=p.read_text() if p.exists() else ''
+b=p.with_name('gtk.css.bak-wozt-full')
+if p.exists() and not b.exists(): b.write_text(s)
+s=re.sub(r'(?m)^@import\s+url\(["\']?(?:colors.css|wozt-widgets.css)["\']?\);\s*$', '', s)
+lines=['@import url("colors.css");']
+if os.environ.get('WOZT_GTK_WIDGETS')=='1': lines.append('@import url("wozt-widgets.css");')
+p.write_text('\n'.join(lines)+'\n'+s.lstrip('\n'))
+PYGTK
     echo "gtk-$ver colors.css <- $scheme"
 done
 
