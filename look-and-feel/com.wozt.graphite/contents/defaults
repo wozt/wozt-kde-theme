@@ -1,0 +1,15 @@
+[kdeglobals][KDE]
+widgetStyle=kvantum
+
+[kdeglobals][General]
+ColorScheme=WoztGraphite
+
+[kdeglobals][Icons]
+Theme=breeze
+
+[plasmarc][Theme]
+name=wozt-graphite
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze

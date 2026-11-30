@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "wozt"
+            }
+        ],
+        "Category": "",
+        "Description": "WOZT Steam Legacy Plasma desktop theme",
+        "Id": "wozt-steam-legacy",
+        "License": "CC0-1.0",
+        "Name": "WOZT Steam Legacy",
+        "Version": "1.0",
+        "Website": "https://github.com/wozt/wozt-kde-themes",
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API": "5.0"
+}

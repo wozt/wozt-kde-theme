@@ -1,0 +1,243 @@
+/* WOZT theme — generated from wozt-gtk-standard palette */
+:root {
+  /* toolbar / tabs */
+  --toolbar-bgcolor: #2c2c2f;
+  --toolbar-color: #eeeeef;
+  --toolbar-field-bgcolor: #1b1b1d;
+  --toolbar-field-color: #eeeeef;
+  --toolbar-field-border-color: #505053;
+  --toolbar-field-focus-bgcolor: #1b1b1d;
+  --toolbar-field-focus-color: #eeeeef;
+  --toolbar-field-focus-border-color: #e4e4e7;
+  --toolbar-top-separator-color: #505053;
+  --toolbar-bottom-separator-color: #505053;
+  --toolbarbutton-icon-fill: #eeeeef;
+  --toolbarbutton-icon-fill-attention: #e4e4e7;
+  /* urlbar / popups / panels */
+  --urlbar-view-bg-color: #2c2c2f;
+  --urlbar-view-select-bgcolor: #e4e4e7;
+  --urlbar-view-select-color: #1c1c22;
+  --urlbar-view-text-color: #eeeeef;
+  --urlbar-text-color: #eeeeef;
+  --panel-background-color: #2c2c2f;
+  --panel-color: #eeeeef;
+  --panel-border-color: #505053;
+  --panel-separator-color: #505053;
+  --popup-background-color: #2c2c2f;
+  --popup-color: #eeeeef;
+  --popup-border-color: #505053;
+  --arrowpanel-background: #2c2c2f;
+  --arrowpanel-color: #eeeeef;
+  --arrowpanel-border-color: #505053;
+  /* sidebar */
+  --sidebar-bg-color: #2c2c2f;
+  --sidebar-text-color: #eeeeef;
+  --sidebar-border-color: #505053;
+  --sidebar-button-bgcolor-hover: #46464a;
+  /* in-content pages */
+  --in-content-page-background: #222224;
+  --in-content-page-color: #eeeeef;
+  /* buttons */
+  --button-bgcolor: #38383c;
+  --button-color: #eeeeef;
+  --button-hover-bgcolor: #46464a;
+  --button-border-color: #505053;
+  /* misc */
+  --link-text-color: #e4e4e7;
+  --text-color: #eeeeef;
+  --caret-color: #e4e4e7;
+  --focus-outline-color: #e4e4e7;
+  --sidebar-search-color: #b5b5b8;
+  --card-background-color: #1b1b1d;
+  --card-border-color: #505053;
+  --infobar-button-text-color: #1c1c22;
+  --infobar-button-hover-text-color: #1c1c22;
+  --infobar-button-background-color: #e4e4e7;
+  --infobar-button-hover-background-color: #46464a;
+  --infobar-button-border-color: #e4e4e7;
+  --infobar-button-hover-border-color: #e4e4e7;
+  --infobar-text-color: #eeeeef;
+  --infobar-border-color: #505053;
+  --infobar-background-color: #2c2c2f;
+  --infobar-icon-color: #e4e4e7;
+  --tab-selected-bgcolor: #222224;
+  --tab-selected-text-color: #eeeeef;
+  --tab-line-color: #e4e4e7;
+  --tab-hover-bgcolor: #46464a;
+  --tab-loading-fill: #e4e4e7;
+  --tab-line-fill: #e4e4e7;
+  --tab-card-background-color: #1b1b1d;
+  --tab-card-color: #eeeeef;
+  --tab-icon-fill: #eeeeef;
+  --tab-icon-fill-attention: #e4e4e7;
+  --tab-icon-fill-success: #8dd9a2;
+  --tab-selected-icon-fill: #eeeeef;
+  --tab-selected-icon-fill-attention: #e4e4e7;
+  --tab-selected-icon-fill-success: #8dd9a2;
+  --identity-popup-tab-color: #e4e4e7;
+  --urlbar-unfocused-background-color: #1b1b1d;
+  --urlbar-unfocused-color: #b5b5b8;
+  --urlbar-unfocused-hover-background-color: #46464a;
+  --urlbar-unfocused-hover-color: #eeeeef;
+  --urlbar-unfocused-selected-text-color: #eeeeef;
+  --urlbar-unfocused-selected-bgcolor: #e4e4e7;
+  --identity-popup-background: #2c2c2f;
+  --identity-popup-color: #eeeeef;
+  --identity-popup-border-color: #505053;
+}
+
+* {
+  scrollbar-color: #89898c #27272a;
+}
+
+::selection {
+  background-color: #e4e4e7;
+  color: #1c1c22;
+}
+
+:-moz-ui-invalid {
+  box-shadow: 0 0 1.5px 1px #f3a35d;
+}
+
+/* Direct rules — Firefox 153 ignores some :root vars for chrome surfaces */
+#navigator-toolbox,
+#TabsToolbar,
+#PersonalToolbar,
+#vertical-toolbar {
+  background: #2c2c2f !important;
+  color: #eeeeef !important;
+}
+
+#urlbar,
+#urlbar-wrapper,
+#urlbar-input-container,
+.urlbar-input-box,
+.urlbar-input,
+.searchbar-textbox,
+#searchbar,
+#search-container,
+moz-input-search {
+  background: #1b1b1d !important;
+  color: #eeeeef !important;
+  border-color: #505053 !important;
+}
+
+#urlbar .urlbar-input-box,
+#urlbar-input-container {
+  background: #1b1b1d !important;
+}
+
+#nav-bar {
+  background: transparent !important;
+}
+
+#urlbar[attention]:not([open]),
+#urlbar[attention]:not([open]) > #urlbar-input-container {
+  border-color: #f3a35d !important;
+}
+
+.tab-background[selected="true"],
+.tabbrowser-tab[selected="true"] .tab-background {
+  background: #222224 !important;
+}
+
+.tab-text,
+.tab-label {
+  color: #b5b5b8 !important;
+}
+
+.tab-background[selected="true"] .tab-text,
+.tabbrowser-tab[selected="true"] .tab-text {
+  color: #eeeeef !important;
+}
+
+#sidebar-box,
+#sidebar-container,
+sidebar {
+  background: #2c2c2f !important;
+  color: #eeeeef !important;
+  border-color: #505053 !important;
+}
+
+#sidebar-header,
+#sidebar-header {
+  background: #1b1b1d !important;
+  color: #eeeeef !important;
+  border-color: #505053 !important;
+}
+
+.panel-arrowcontent,
+#appMenu-popup,
+panel[type="arrow"],
+menupopup,
+_moz-menupopup {
+  background-color: #2c2c2f !important;
+  color: #eeeeef !important;
+}
+
+menuitem,
+menuitem > .menu-iconic-left,
+menucaption {
+  color: #eeeeef !important;
+}
+
+menuitem[_moz-menuactive="true"],
+menuitem:hover {
+  background-color: #e4e4e7 !important;
+  color: #1c1c22 !important;
+}
+
+menuseparator {
+  border-top-color: #505053 !important;
+}
+
+#identity-popup,
+#identity-popup-main-view,
+#protections-popup-main-view,
+#urlbar-view,
+#urlbar-results {
+  background: #2c2c2f !important;
+  color: #eeeeef !important;
+}
+
+.urlbarView-row,
+.urlbarView-row-2 {
+  color: #eeeeef !important;
+}
+
+.urlbarView-row[selected] {
+  background: #e4e4e7 !important;
+  color: #1c1c22 !important;
+}
+
+.urlbarView-title,
+.urlbarView-url,
+.urlbarView-title-separator {
+  color: #eeeeef !important;
+}
+
+.urlbarView-url {
+  color: #b5b5b8 !important;
+}
+
+#identity-popup-connection-view,
+#permissions-prompt-popup,
+#content-blocking-infobar,
+#identity-popup-securityview-content {
+  background: #2c2c2f !important;
+  color: #eeeeef !important;
+}
+
+button,
+button.panelButton,
+.panelButton {
+  background: #38383c !important;
+  color: #eeeeef !important;
+  border-color: #505053 !important;
+}
+
+button:hover,
+button.panelButton:hover,
+.panelButton:hover {
+  background: #46464a !important;
+}

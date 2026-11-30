@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "wozt"
+            }
+        ],
+        "Category": "",
+        "Description": "WOZT Apple Lime global theme",
+        "Id": "com.wozt.lime",
+        "License": "CC0-1.0",
+        "Name": "WOZT Apple Lime",
+        "Version": "1.0",
+        "Website": "https://github.com/wozt/wozt-kde-themes"
+    }
+}

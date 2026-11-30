@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "wozt"
+            }
+        ],
+        "Category": "",
+        "Description": "WOZT Ocean global theme",
+        "Id": "com.wozt.ocean",
+        "License": "CC0-1.0",
+        "Name": "WOZT Ocean",
+        "Version": "1.0",
+        "Website": "https://github.com/wozt/wozt-kde-themes"
+    }
+}

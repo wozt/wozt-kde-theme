@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "wozt"
+            }
+        ],
+        "Category": "",
+        "Description": "WOZT Light global theme",
+        "Id": "com.wozt.light",
+        "License": "CC0-1.0",
+        "Name": "WOZT Light",
+        "Version": "1.0",
+        "Website": "https://github.com/wozt/wozt-kde-themes"
+    }
+}

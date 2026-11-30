@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "wozt"
+            }
+        ],
+        "Category": "",
+        "Description": "WOZT Graphite global theme",
+        "Id": "com.wozt.graphite",
+        "License": "CC0-1.0",
+        "Name": "WOZT Graphite",
+        "Version": "1.0",
+        "Website": "https://github.com/wozt/wozt-kde-themes"
+    }
+}

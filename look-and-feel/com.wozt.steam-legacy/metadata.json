@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "wozt"
+            }
+        ],
+        "Category": "",
+        "Description": "WOZT Steam Legacy global theme",
+        "Id": "com.wozt.steam-legacy",
+        "License": "CC0-1.0",
+        "Name": "WOZT Steam Legacy",
+        "Version": "1.0",
+        "Website": "https://github.com/wozt/wozt-kde-themes"
+    }
+}

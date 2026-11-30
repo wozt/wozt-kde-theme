@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "wozt"
+            }
+        ],
+        "Category": "",
+        "Description": "WOZT Emerald Plasma desktop theme",
+        "Id": "wozt-emerald",
+        "License": "CC0-1.0",
+        "Name": "WOZT Emerald",
+        "Version": "1.0",
+        "Website": "https://github.com/wozt/wozt-kde-themes",
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API": "5.0"
+}

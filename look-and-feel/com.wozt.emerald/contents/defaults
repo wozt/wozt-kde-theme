@@ -1,0 +1,15 @@
+[kdeglobals][KDE]
+widgetStyle=kvantum
+
+[kdeglobals][General]
+ColorScheme=WoztEmerald
+
+[kdeglobals][Icons]
+Theme=breeze
+
+[plasmarc][Theme]
+name=wozt-emerald
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze
