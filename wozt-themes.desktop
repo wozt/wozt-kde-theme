@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=WOZT Themes
+Comment=Preview and apply WOZT palettes (KDE, GTK, Devin, Firefox)
+Exec=python3 %h/dev/wozt-kde-themes/wozt-themes.py
+Icon=preferences-desktop-theme
+Type=Application
+Categories=Settings;
+Terminal=false
