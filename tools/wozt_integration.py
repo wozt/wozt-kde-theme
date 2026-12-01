@@ -128,7 +128,11 @@ a { color: @accent@ !important; }
 """
 
 def gtk(css):
-    return css.split("/* WOZT GTK aliases v2 */")[0].rstrip()+"\n\n"+GTK
+    # Only *_breeze vars: safe to define globally (consumed solely by the
+    # breeze-gtk theme). Do NOT alias generic GTK named colors
+    # (theme_bg_color, accent_color, popover_bg_color...) — they are stock
+    # GTK3/GTK4 names and overriding them clobbers app-level themes.
+    return css.split("/* WOZT GTK aliases v2 */")[0].rstrip() + "\n"
 
 GTK="""/* WOZT GTK aliases v2 */
 @define-color theme_bg_color @theme_bg_color_breeze;
